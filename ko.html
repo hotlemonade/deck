@@ -281,6 +281,14 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 .pt.fn{font-weight:400}
 .tog8{left:0;width:1440px;text-align:center;top:372px;font:700 30px/40px 'Inter','Pretendard',sans-serif;color:#e1013f;letter-spacing:.08em;white-space:nowrap}
 
+
+/* ---- lite mode (iPhone/iPad Safari): fewer GPU layers, no blur/mask/noise ---- */
+.lite *{will-change:auto!important;filter:none!important}
+.lite .rw{-webkit-mask-image:none!important;mask-image:none!important;opacity:0;transition:opacity .7s ease var(--d,0s)!important}
+.lite .is-in .rw,.lite .no-tr .rw{opacity:1}
+.lite .no-tr .rw{transition:none!important}
+.lite .d3::after,.lite .fly3::after{display:none!important}
+.lite .slide[style*="opacity: 0;"]{visibility:hidden}
 </style>
 <noscript><style>.rd{-webkit-mask-position:0% 0%;mask-position:0% 0%}.rv{opacity:1;transform:none}.rw{-webkit-mask-position:0% 0;mask-position:0% 0;filter:none}</style></noscript>
 </head>
@@ -592,6 +600,9 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
   var W=1440,H=810,root=document.documentElement;
   var HVTICK=null;
   var PORT=false,SC=1,COVX=0,COVW=1440,COVY=0,COVH=810,RM=1,K12=1,TLH=67/55;
+  var LITE=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  try{var qm=/[?&]lite=([01])/.exec(location.search);if(qm)LITE=qm[1]==='1'}catch(e){}
+  if(LITE)document.documentElement.classList.add('lite');
   function fit(){
     var vw=window.innerWidth,vh=window.innerHeight;
     PORT=vw/vh<0.85;                          /* portrait phones/tablets get the stacked mobile layout */
@@ -1226,6 +1237,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
     var dir=q<cur*QMAX?-1:1;
     if(raf){cancelAnimationFrame(raf);raf=0}
     target=cur=q/QMAX;if(q>HW)HW=q;setScroll(q);lockUntil=performance.now()+650;
+    if(LITE&&!reduce&&!flipping){render(cur);flipping=true;var a0=pin.animate([{transform:'translateY('+(dir*pin.getBoundingClientRect().height*.25)+'px)',opacity:.6},{transform:'translateY(0)',opacity:1}],{duration:380,easing:'cubic-bezier(.2,.75,.2,1)'});a0.onfinish=a0.oncancel=function(){flipping=false};return}
     if(reduce||flipping){render(cur);return}
     var r=pin.getBoundingClientRect(),ghost=pin.cloneNode(true);
     [].forEach.call(ghost.querySelectorAll('[id]'),function(e){e.removeAttribute('id')});
