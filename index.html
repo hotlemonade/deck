@@ -202,7 +202,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 @media (prefers-reduced-motion:reduce){.rd{-webkit-mask-position:0% 0%;mask-position:0% 0%;transition:none}.rv{opacity:1;transform:none;transition:none}.rw{-webkit-mask-position:0% 0;mask-position:0% 0;filter:none;transition:none}}
 
 /* mini contents: top-left of every page, only when re-reading after the end (TOC click or rewind icon) */
-.mini{position:absolute;left:var(--mx,0);top:var(--my,0);width:calc(1298px*var(--ms,1));z-index:20;display:flex;justify-content:space-between;opacity:0;pointer-events:none;transition:opacity .35s}
+.mini{position:fixed;left:var(--mx,0);top:var(--my,0);width:calc(1298px*var(--ms,1));z-index:60;display:flex;justify-content:space-between;opacity:0;pointer-events:none;transition:opacity .35s}
 .mini.on{opacity:1;pointer-events:auto}
 .mini button{all:unset;cursor:pointer;white-space:nowrap;font:500 calc(14px*var(--ms,1))/1 'Inter','Pretendard JP',sans-serif;letter-spacing:-.01em;color:#a4a6ad;transition:color .2s}
 .mini button:hover,.mini button:focus-visible{color:#191a1e}
@@ -583,8 +583,8 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
     <button class="rp13" data-el="rp13" type="button" aria-label="最初から見る" title="最初から見る (R)"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4.2 3.6v4.1h4.1"/></svg></button>
   </div>
 </section>
-<nav class="mini"></nav>
 </div></main>
+<nav class="mini"></nav>
 <div id="rot" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="8" height="14" rx="2" transform="rotate(90 13 10)"/><path d="M6 20c3 3 11 3 14 0M17 19l3 1 1-3"/></svg></div>
 <script>
 
