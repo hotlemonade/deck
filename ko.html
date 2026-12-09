@@ -170,7 +170,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 .hl{color:#e1013f}
 
 /* ---- motion: reveal, plays once when the slide enters the viewport ---- */
-.rv{opacity:0;transform:translate3d(0,var(--dy,28px),0);transition:opacity var(--dur,.9s) cubic-bezier(.22,1,.36,1) var(--d,0s),transform var(--dur,.9s) cubic-bezier(.22,1,.36,1) var(--d,0s);will-change:opacity,transform}
+.rv{opacity:0;transform:translate(0,var(--dy,28px));transition:opacity var(--dur,.9s) cubic-bezier(.22,1,.36,1) var(--d,0s),transform var(--dur,.9s) cubic-bezier(.22,1,.36,1) var(--d,0s);will-change:opacity,transform}
 .is-in .rv{opacity:1;transform:none}
 .no-tr .rv{transition:none}
 
@@ -288,7 +288,6 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 .lite .is-in .rw,.lite .no-tr .rw{opacity:1}
 .lite .no-tr .rw{transition:none!important}
 .lite .d3::after,.lite .fly3::after{display:none!important}
-.lite .slide[style*="opacity: 0;"]{visibility:hidden}
 </style>
 <noscript><style>.rd{-webkit-mask-position:0% 0%;mask-position:0% 0%}.rv{opacity:1;transform:none}.rw{-webkit-mask-position:0% 0;mask-position:0% 0;filter:none}</style></noscript>
 </head>
@@ -963,7 +962,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
     for(var i=0;i<items.length;i++){
       var it=items[i],e=eout(seg(q,it.a,it.b));
       it.el.style.opacity=String(e);
-      if(it.dy||it.dx) it.el.style.transform='translate3d('+((1-e)*it.dx).toFixed(2)+'px,'+((1-e)*it.dy).toFixed(2)+'px,0)';
+      if(it.dy||it.dx) it.el.style.transform='translate('+((1-e)*it.dx).toFixed(2)+'px,'+((1-e)*it.dy).toFixed(2)+'px)';
     }
     fadeRect.style.opacity=String(seg(q,.66,.68));
     var so=String(1-eio(seg(q,1.55,1.68)));s2txt.style.opacity=so;s2x.style.opacity=so;s2leg.style.opacity=so;
@@ -984,7 +983,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
     }else flyin.style.transform='scale(0)';
     fly.style.opacity=(q>=1.54&&q<4.42)?'1':'0';
     d00.style.opacity=q>=1.54?'0':d00.style.opacity;   /* the real dot hands over to the flying one: no copy left behind */
-    fly.style.transform='translate3d('+fxp.toFixed(2)+'px,'+fyp.toFixed(2)+'px,0) scale('+fsc.toFixed(4)+')';
+    fly.style.transform='translate('+fxp.toFixed(2)+'px,'+fyp.toFixed(2)+'px) scale('+fsc.toFixed(4)+')';
     var de=eio(seg(q,2.85,2.99)),dc='inset(0 0 0 '+((1-de)*100).toFixed(2)+'%)';
     dash3.style.clipPath=dc;dash3.style.webkitClipPath=dc;
     var bt=seg(q,3.65,3.75),bk=bt<=0?0:1+2.2*Math.pow(bt-1,3)+1.2*Math.pow(bt-1,2);  /* easeOutBack */
@@ -1013,7 +1012,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
     }
     var pin_=eout(seg(q,TC,TC+.05));
     pill4.style.opacity=String(pin_);
-    pill4.style.transform='translate3d(0,'+((1-pin_)*10).toFixed(2)+'px,0) scale('+(.85+.15*pin_).toFixed(3)+')';
+    pill4.style.transform='translate(0,'+((1-pin_)*10).toFixed(2)+'px) scale('+(.85+.15*pin_).toFixed(3)+')';
     var bp=eio(seg(q,5.10,5.24));                /* bracket over the green section, drawn outward from the centre */
     for(var bi=0;bi<br4.length;bi++)br4[bi].style.strokeDashoffset=String(1-bp);
     /* the line breaks through the 70% goal line: area above it fills in, ripples spread, the goal line flashes */
@@ -1034,7 +1033,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
       if(k5===0&&m0<1&&ct===0){X5=lerp5(RING[0],X5,m0);Y5=lerp5(RING[1],Y5,m0)-90*Math.sin(Math.PI*m0)}
       SX.push(X5);SC.push(sc5);SYY.push(Y5);
       var pm=(k5===2)?eio(seg(q,PMS[2][0],PMS[2][1])):0;if(pm>0){X5=lerp5(MX[k5],PMT[k5].cx,pm);Y5=lerp5(MY,PMT[k5].cy,pm);sc5=lerp5(MSC,PMT[k5].sc,pm)}
-      RN[k5].style.transform='translate3d('+X5.toFixed(1)+'px,'+Y5.toFixed(1)+'px,0) scale('+sc5.toFixed(4)+')';
+      RN[k5].style.transform='translate('+X5.toFixed(1)+'px,'+Y5.toFixed(1)+'px) scale('+sc5.toFixed(4)+')';
       var rc=RC5[k5];
       if(k5===0){
         rc.style.opacity=(q>=5.95)?'1':'0';
@@ -1048,11 +1047,11 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
         rc.style.opacity=String(Math.min(1,pp*2.2));rc.style.transform='scale('+(.4+.6*bk5).toFixed(3)+')';
       }
       if(k5===2){if(q>PMS[2][0])rc.style.opacity=String(1-eio(seg(q,PMS[2][1]-.02,PMS[2][1]+.05)))}else if(q>9.2)rc.style.opacity=String(1-eio(seg(q,9.26,9.36)));
-      var te=eout(seg(q,RTIT[k5][0],RTIT[k5][1]));RT5[k5].style.opacity=String(te*(1-eio(seg(q,9.26,9.34))));RT5[k5].style.transform='translate3d(0,'+((1-te)*10).toFixed(1)+'px,0)';
+      var te=eout(seg(q,RTIT[k5][0],RTIT[k5][1]));RT5[k5].style.opacity=String(te*(1-eio(seg(q,9.26,9.34))));RT5[k5].style.transform='translate(0,'+((1-te)*10).toFixed(1)+'px)';
       var kids=RM5[k5];
       for(var j5=0;j5<kids.length;j5++){
         var kd=kids[j5],a5=RCH[k5]+.06*j5,ce=eout(seg(q,a5,a5+.07));
-        kd.style.opacity=String(ce*fo5);kd.style.transform='translate3d(0,'+((1-ce)*10).toFixed(1)+'px,0)';
+        kd.style.opacity=String(ce*fo5);kd.style.transform='translate(0,'+((1-ce)*10).toFixed(1)+'px)';
       }
     }
     var ht=eio(seg(q,8.48,8.60));
@@ -1207,8 +1206,18 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
     slotTick(q);
     tocTick(q);
     if(HVTICK)HVTICK(q);
+    if(LITE)liteVis(q);
   }
 
+
+  /* lite: only pages whose time window contains q are rendered; the rest are hidden (no GPU memory) */
+  var LWIN={"s1":[-1.02,1.47],"s2":[-0.02,2.47],"s2b":[1.43,3.97],"s3":[2.43,5.92],"s4":[3.93,8.34],"s5":[5.88,12.72],"s6":[8.3,14.77],"s7":[12.68,16.27],"s8":[14.28,20.47],"s8b":[16.23,19.8],"s9":[17.38,21.92],"s11":[19.76,24.22],"s12":[21.88,25.015],"s13":[23.83,26.02]},LEL={},LLAST='';
+  for(var lid in LWIN)LEL[lid]=document.getElementById(lid);
+  function liteVis(q){
+    var key='';for(var id in LWIN){var w=LWIN[id];key+=(q>=w[0]&&q<=w[1])?'1':'0'}
+    if(key===LLAST)return;LLAST=key;var i=0;
+    for(var id2 in LWIN){if(LEL[id2])LEL[id2].style.visibility=key.charAt(i)==='1'?'':'hidden';i++}
+  }
   /* ---- scroll -> timeline ----
      forward: the timeline eases toward the scroll position (motions play).
      backward: a motion that is still playing rewinds with the scroll, but only back to the finished page it started from;
